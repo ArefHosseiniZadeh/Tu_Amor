@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>برای زیز ♡</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f7e9e3;
+    color: #713d48;
+    transition: background 0.8s, color 0.8s;
+}
+
+#page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    isolation: isolate;
+    padding: 25px;
+    touch-action: manipulation;
+}
+
+.frame {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+#decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    width: 75vw;
+    height: 75vw;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.045;
+    filter: blur(35px);
+    top: -30vw;
+    right: -25vw;
+}
+
+.symbol {
+    position: absolute;
+    font-size: clamp(35px, 9vw, 110px);
+    opacity: 0.35;
+    animation: floating 6s ease-in-out infinite;
+    user-select: none;
+}
+
+.symbol:nth-child(2) {
+    top: 9%;
+    left: 9%;
+}
+
+.symbol:nth-child(3) {
+    top: 12%;
+    right: 9%;
+    animation-delay: -2s;
+}
+
+.symbol:nth-child(4) {
+    bottom: 14%;
+    left: 9%;
+    animation-delay: -3s;
+}
+
+.symbol:nth-child(5) {
+    bottom: 13%;
+    right: 9%;
+    animation-delay: -1s;
+}
+
+.symbol:nth-child(6) {
+    top: 45%;
+    left: -20px;
+    opacity: 0.12;
+}
+
+.symbol:nth-child(7) {
+    top: 45%;
+    right: -20px;
+    opacity: 0.12;
+}
+
+.content {
+    width: min(800px, 100%);
+    text-align: center;
+    position: relative;
+    animation: appear 0.85s ease both;
+}
+
+.letter {
+    max-width: 570px;
+    margin: auto;
+    text-align: right;
+    font-size: clamp(18px, 4vw, 26px);
+    line-height: 2.2;
+}
+
+.letter p {
+    margin: 0 0 20px;
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 25px;
+    animation: heartbeat 2.5s infinite;
+}
+
+.flag {
+    font-size: clamp(55px, 12vw, 95px);
+    margin-bottom: 12px;
+    filter: drop-shadow(0 6px 12px #00000015);
+}
+
+.country {
+    font-size: 14px;
+    opacity: 0.75;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.language {
+    font-size: 17px;
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+.phrase {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(35px, 8.5vw, 95px);
+    line-height: 1.4;
+    font-weight: normal;
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-shadow: 0 3px 20px #00000008;
+}
+
+.divider {
+    width: 100px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.35;
+    margin: 25px auto;
+}
+
+.culture {
+    font-size: clamp(25px, 6vw, 42px);
+    letter-spacing: 8px;
+    margin: 15px 0;
+}
+
+.translation {
+    font-size: 15px;
+    margin-top: 20px;
+    opacity: 0.75;
+}
+
+.bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.track {
+    height: 2px;
+    width: 130px;
+    background: #8884;
+    margin: 13px auto;
+    border-radius: 5px;
+}
+
+#fill {
+    height: 100%;
+    background: currentColor;
+    transition: width 0.5s;
+}
+
+#back {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 30px;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.flag-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    opacity: 0.85;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.13);
+    }
+}
+
+@media (max-width: 600px) {
+    .frame {
+        inset: 12px;
+    }
+
+    .symbol {
+        opacity: 0.25;
+    }
+
+    .language {
+        margin-bottom: 20px;
+    }
+
+    .culture {
+        letter-spacing: 3px;
+    }
+
+    .bottom {
+        bottom: 28px;
+    }
+}
+
+@media (max-height: 550px) {
+    .flag {
+        font-size: 40px;
+        margin: 0;
+    }
+
+    .phrase {
+        font-size: clamp(25px, 6vw, 55px);
+    }
+
+    .language, .translation, .culture {
+        margin: 5px 0;
+    }
+
+    .divider {
+        margin: 10px auto;
+    }
+
+    .letter {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .heart {
+        font-size: 25px;
+        margin-bottom: 5px;
+    }
+
+    .bottom {
+        bottom: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main id="page" tabindex="0">
+
+    <div id="flagStrip" class="flag-strip"></div>
+
+    <div class="frame"></div>
+
+    <div id="decorations"></div>
+
+    <button id="back" aria-label="صفحه قبلی">‹</button>
+
+    <div id="content" class="content" aria-live="polite"></div>
+
+    <div class="bottom">
+        <span id="hint"></span>
+
+        <div class="track">
+            <div id="fill"></div>
+        </div>
+
+        <span id="count" dir="ltr"></span>
+    </div>
+
+</main>
+
+<script>
+
+const languages = [
+
+    // 1 — England
+    {
+        name: "English",
+        fa: "انگلیسی",
+        country: "United Kingdom",
+        flag: "🇬🇧",
+        phrase: "I love you",
+        lang: "en",
+        bg: "linear-gradient(145deg, #e6eaf5, #c4cfe4)",
+        color: "#263c65",
+        symbols: ["🕰️", "☕", "👑", "🌹", "🎡", "🎩"],
+        culture: "🕰️ ☕ 👑 🌹",
+        colors: ["#18366b", "#ffffff", "#bd2031"]
+    },
+
+    // 2 — France
+    {
+        name: "Français",
+        fa: "فرانسوی",
+        country: "France",
+        flag: "🇫🇷",
+        phrase: "Je t’aime",
+        lang: "fr",
+        bg: "linear-gradient(145deg, #fff1ed, #e9c5d3)",
+        color: "#863b59",
+        symbols: ["🗼", "🥐", "🌹", "🎨", "🧀", "🕯️"],
+        culture: "🗼 🥐 🌹 🎨",
+        colors: ["#002395", "#ffffff", "#ed2939"]
+    },
+
+    // 3 — Spain
+    {
+        name: "Español",
+        fa: "اسپانیایی",
+        country: "España",
+        flag: "🇪🇸",
+        phrase: "Te amo",
+        lang: "es",
+        bg: "linear-gradient(145deg, #fff0c2, #f3b49a)",
+        color: "#a32d25",
+        symbols: ["💃", "🪭", "🎸", "🌺", "🥘", "☀️"],
+        culture: "💃 🪭 🎸 🥘",
+        colors: ["#aa151b", "#f1bf00", "#aa151b"]
+    },
+
+    // 4 — Italy
+    {
+        name: "Italiano",
+        fa: "ایتالیایی",
+        country: "Italia",
+        flag: "🇮🇹",
+        phrase: "Ti amo",
+        lang: "it",
+        bg: "linear-gradient(145deg, #f8f2df, #d6e5cb)",
+        color: "#3d654a",
+        symbols: ["🏛️", "🍕", "🍋", "🛶", "🎭", "🍝"],
+        culture: "🏛️ 🍋 🛶 🎭",
+        colors: ["#009246", "#ffffff", "#ce2b37"]
+    },
+
+    // 5 — Germany
+    {
+        name: "Deutsch",
+        fa: "آلمانی",
+        country: "Deutschland",
+        flag: "🇩🇪",
+        phrase: "Ich liebe dich",
+        lang: "de",
+        bg: "linear-gradient(145deg, #f6ecd7, #dfc7a2)",
+        color: "#57422e",
+        symbols: ["🏰", "🥨", "🌲", "🎼", "🍂", "🏔️"],
+        culture: "🏰 🥨 🌲 🎼",
+        colors: ["#171717", "#dd0000", "#ffce00"]
+    },
+
+    // 6 — Brazil
+    {
+        name: "Português",
+        fa: "پرتغالی",
+        country: "Brasil",
+        flag: "🇧🇷",
+        phrase: "Eu te amo",
+        lang: "pt-BR",
+        bg: "linear-gradient(145deg, #f4f3bc, #b5dfc2)",
+        color: "#246044",
+        symbols: ["🌴", "🦜", "🥁", "🎭", "🌺", "⚽"],
+        culture: "🌴 🦜 🥁 🎭",
+        colors: ["#009c3b", "#ffdf00", "#002776"]
+    },
+
+    // 7 — Russia
+    {
+        name: "Русский",
+        fa: "روسی",
+        country: "Россия",
+        flag: "🇷🇺",
+        phrase: "Я тебя люблю",
+        lang: "ru",
+        bg: "linear-gradient(145deg, #f1f7ff, #c5d8ed)",
+        color: "#344e83",
+        symbols: ["🪆", "❄️", "🩰", "🎻", "🌲", "☃️"],
+        culture: "🪆 ❄️ 🩰 🎻",
+        colors: ["#ffffff", "#0039a6", "#d52b1e"]
+    },
+
+    // 8 — Egypt
+    {
+        name: "العربية",
+        fa: "عربی",
+        country: "مصر",
+        flag: "🇪🇬",
+        phrase: "أحبك",
+        lang: "ar",
+        bg: "linear-gradient(145deg, #173e3a, #102725)",
+        color: "#f4d59b",
+        symbols: ["🐪", "🌙", "🏜️", "🏺", "🌴", "✨"],
+        culture: "🐪 🏺 🌙 🌴",
+        colors: ["#ce1126", "#ffffff", "#000000"]
+    },
+
+    // 9 — Turkey
+    {
+        name: "Türkçe",
+        fa: "ترکی استانبولی",
+        country: "Türkiye",
+        flag: "🇹🇷",
+        phrase: "Seni seviyorum",
+        lang: "tr",
+        bg: "linear-gradient(145deg, #fce9df, #e7b6b9)",
+        color: "#9b2939",
+        symbols: ["🕌", "🧿", "☕", "🌷", "🎈", "🌙"],
+        culture: "🕌 🧿 ☕ 🌷",
+        colors: ["#e30a17", "#ffffff", "#e30a17"]
+    },
+
+    // 10 — China
+    {
+        name: "中文",
+        fa: "چینی",
+        country: "中国",
+        flag: "🇨🇳",
+        phrase: "我爱你",
+        lang: "zh",
+        bg: "linear-gradient(145deg, #a52232, #681422)",
+        color: "#ffe2a0",
+        symbols: ["🏮", "🐉", "🧧", "🐼", "🪭", "🎋"],
+        culture: "🏮 🐉 🧧 🪭",
+        colors: ["#de2910", "#ffde00", "#de2910"]
+    },
+
+    // 11 — Japan
+    {
+        name: "日本語",
+        fa: "ژاپنی",
+        country: "日本",
+        flag: "🇯🇵",
+        phrase: "愛してる",
+        lang: "ja",
+        bg: "linear-gradient(145deg, #fff7f4, #efc6d6)",
+        color: "#91475b",
+        symbols: ["🌸", "🗻", "⛩️", "🎎", "🍵", "🌸"],
+        culture: "🌸 🗻 ⛩️ 🍵",
+        colors: ["#ffffff", "#bc002d", "#ffffff"]
+    },
+
+    // 12 — South Korea
+    {
+        name: "한국어",
+        fa: "کره‌ای",
+        country: "대한민국",
+        flag: "🇰🇷",
+        phrase: "사랑해",
+        lang: "ko",
+        bg: "linear-gradient(145deg, #f7edf7, #d7d4ee)",
+        color: "#65548c",
+        symbols: ["🌺", "🎎", "🥢", "🎵", "🍚", "🌙"],
+        culture: "🌺 🎎 🥢 🎵",
+        colors: ["#cd2e3a", "#ffffff", "#0047a0"]
+    },
+
+    // 13 — India
+    {
+        name: "हिन्दी",
+        fa: "هندی",
+        country: "भारत",
+        flag: "🇮🇳",
+        phrase: "मुझे तुमसे प्यार है",
+        lang: "hi",
+        bg: "linear-gradient(145deg, #fff0cd, #edc0a5)",
+        color: "#984a24",
+        symbols: ["🕌", "🪷", "🪔", "🦚", "🌼", "🪘"],
+        culture: "🕌 🪷 🪔 🦚",
+        colors: ["#ff9933", "#ffffff", "#138808"]
+    },
+
+    // 14 — Bangladesh
+    {
+        name: "বাংলা",
+        fa: "بنگالی",
+        country: "বাংলাদেশ",
+        flag: "🇧🇩",
+        phrase: "আমি তোমাকে ভালোবাসি",
+        lang: "bn",
+        bg: "linear-gradient(145deg, #f1f4d9, #b9d6b8)",
+        color: "#38633c",
+        symbols: ["🪷", "🐅", "🛶", "🌾", "🎨", "🌿"],
+        culture: "🪷 🐅 🛶 🌾",
+        colors: ["#006a4e", "#f42a41", "#006a4e"]
+    },
+
+    // 15 — Greece
+    {
+        name: "Ελληνικά",
+        fa: "یونانی",
+        country: "Ελλάδα",
+        flag: "🇬🇷",
+        phrase: "Σ’ αγαπώ",
+        lang: "el",
+        bg: "linear-gradient(145deg, #ffffff, #bedfee)",
+        color: "#275f89",
+        symbols: ["🏛️", "🫒", "🌊", "🏺", "⛵", "☀️"],
+        culture: "🏛️ 🫒 🌊 🏺",
+        colors: ["#0d5eaf", "#ffffff", "#0d5eaf"]
+    },
+
+    // 16 — Netherlands
+    {
+        name: "Nederlands",
+        fa: "هلندی",
+        country: "Nederland",
+        flag: "🇳🇱",
+        phrase: "Ik hou van jou",
+        lang: "nl",
+        bg: "linear-gradient(145deg, #fff2df, #efc5a5)",
+        color: "#a85a30",
+        symbols: ["🌷", "🚲", "🧀", "🌻", "🛶", "🌷"],
+        culture: "🌷 🚲 🧀 🌻",
+        colors: ["#ae1c28", "#ffffff", "#21468b"]
+    },
+
+    // 17 — Sweden
+    {
+        name: "Svenska",
+        fa: "سوئدی",
+        country: "Sverige",
+        flag: "🇸🇪",
+        phrase: "Jag älskar dig",
+        lang: "sv",
+        bg: "linear-gradient(145deg, #f0f5f7, #bed6e4)",
+        color: "#365d77",
+        symbols: ["🌲", "🫎", "❄️", "☕", "🕯️", "🏡"],
+        culture: "🌲 🫎 ☕ 🕯️",
+        colors: ["#006aa7", "#fecc00", "#006aa7"]
+    },
+
+    // 18 — Poland
+    {
+        name: "Polski",
+        fa: "لهستانی",
+        country: "Polska",
+        flag: "🇵🇱",
+        phrase: "Kocham cię",
+        lang: "pl",
+        bg: "linear-gradient(145deg, #fff5f5, #efc1cb)",
+        color: "#963e56",
+        symbols: ["🏰", "🥟", "🌺", "🎹", "🦅", "🌾"],
+        culture: "🏰 🥟 🌺 🎹",
+        colors: ["#ffffff", "#dc143c"]
+    },
+
+    // 19 — Indonesia
+    {
+        name: "Bahasa Indonesia",
+        fa: "اندونزیایی",
+        country: "Indonesia",
+        flag: "🇮🇩",
+        phrase: "Aku cinta kamu",
+        lang: "id",
+        bg: "linear-gradient(145deg, #f5efd9, #b9d6b8)",
+        color: "#476548",
+        symbols: ["🌴", "🌋", "🛕", "🌺", "🐚", "🌾"],
+        culture: "🌴 🌋 🛕 🌺",
+        colors: ["#ce1126", "#ffffff"]
+    },
+
+    // 20 — Vietnam
+    {
+        name: "Tiếng Việt",
+        fa: "ویتنامی",
+        country: "Việt Nam",
+        flag: "🇻🇳",
+        phrase: "Yêu bạn",
+        lang: "vi",
+        bg: "linear-gradient(145deg, #fff0c9, #e8c486)",
+        color: "#8a4828",
+        symbols: ["🪷", "🏮", "🌾", "🛶", "🍜", "🎋"],
+        culture: "🪷 🏮 🌾 🛶",
+        colors: ["#da251d", "#ffdf00", "#da251d"]
+    }
+
+];
+
+let currentPage = 0;
+
+const totalPages = languages.length + 1;
+
+const content = document.getElementById("content");
+const decorations = document.getElementById("decorations");
+const flagStrip = document.getElementById("flagStrip");
+const back = document.getElementById("back");
+
+function render() {
+
+    // Restart transition animation
+
+    content.style.animation = "none";
+    void content.offsetWidth;
+    content.style.animation = "";
+
+    if (currentPage === 0) {
+
+        document.body.style.background =
+            "linear-gradient(145deg, #fff5ed, #ead1d7)";
+
+        document.body.style.color = "#713d48";
+
+        flagStrip.style.background = "transparent";
+
+        decorations.innerHTML = `
+            <div class="glow"></div>
+            <span class="symbol">♡</span>
+            <span class="symbol">♡</span>
+            <span class="symbol">♡</span>
+            <span class="symbol">♡</span>
+            <span class="symbol">♡</span>
+            <span class="symbol">♡</span>
+        `;
+
+        content.innerHTML = `
+            <div class="heart">♡</div>
+
+            <div class="letter" dir="rtl">
+
+                <p>
+                    سلام زیز،
+                    <br>
+                    متوجه شدم که دیشب وقتی خوابیدی
+                    بهم نگفتی دوستت دارم،
+                    خواستم بگم که من ولی خیلی دوستت دارم.
+                </p>
+
+                <p>
+                    نه فقط به فارسی، به:
+                </p>
+
+            </div>
+        `;
+
+    } else {
+
+        const item = languages[currentPage - 1];
+
+        document.body.style.background = item.bg;
+        document.body.style.color = item.color;
+
+        flagStrip.style.background =
+            `linear-gradient(to right, ${item.colors.join(",")})`;
+
+        decorations.innerHTML = `
+            <div class="glow"></div>
+            ${item.symbols.map(symbol => `
+                <span class="symbol">${symbol}</span>
+            `).join("")}
+        `;
+
+        content.innerHTML = `
+
+            <div class="flag">
+                ${item.flag}
+            </div>
+
+            <div class="country" dir="auto">
+                ${item.country}
+            </div>
+
+            <div class="language" dir="auto">
+                ${item.name}
+            </div>
+
+            <h1 class="phrase"
+                dir="auto"
+                lang="${item.lang}">
+
+                ${item.phrase}
+
+            </h1>
+
+            <div class="divider"></div>
+
+            <div class="culture">
+                ${item.culture}
+            </div>
+
+            <div class="translation">
+                به ${item.fa} ♡
+            </div>
+
+        `;
+
+    }
+
+    document.getElementById("count").textContent =
+        String(currentPage + 1).padStart(2, "0")
+        + " / " + totalPages;
+
+    document.getElementById("fill").style.width =
+        ((currentPage + 1) / totalPages * 100) + "%";
+
+    document.getElementById("hint").textContent =
+        currentPage === totalPages - 1
+        ? "برای دوباره خوندن، صفحه رو لمس کن ♡"
+        : "برای ادامه، صفحه رو لمس کن ♡";
+
+    back.style.visibility =
+        currentPage === 0 ? "hidden" : "visible";
+
+}
+
+function nextPage() {
+    currentPage = (currentPage + 1) % totalPages;
+    render();
+}
+
+function previousPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        render();
+    }
+}
+
+document.getElementById("page")
+    .addEventListener("click", nextPage);
+
+back.addEventListener("click", function(event) {
+    event.stopPropagation();
+    previousPage();
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.target.tagName === "BUTTON") return;
+
+    if (["ArrowRight", "ArrowDown", "Enter", " "]
+        .includes(event.key)) {
+
+        event.preventDefault();
+        nextPage();
+
+    } else if (["ArrowLeft", "ArrowUp"]
+        .includes(event.key)) {
+
+        event.preventDefault();
+        previousPage();
+
+    }
+
+});
+
+render();
+
+</script>
+
+</body>
+</html>
